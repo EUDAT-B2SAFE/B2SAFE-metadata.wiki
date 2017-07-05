@@ -229,4 +229,4 @@ The next steps will address the following topics:
 1. Decrease the Manifest To Graph Time (MTGT) of, at least, one order of magnitude: it means to optimize the manifest parsing, metadata retrieving, and graphDB writing operations.  
 2. Support a hierarchy of manifest files: it would allow to decrease the size of each single manifest, making it easier to parse and, also, allowing to process multipe sub-collections in parallel.  
 
-[1]: https://github.com/EUDAT-B2SAFE/B2SAFE-core/tree/master/scripts/metadata "metadata scripts"
+[1]: https://github.com/EUDAT-B2SAFE/B2SAFE-metadata/tree/master/cmd "metadata scripts"
