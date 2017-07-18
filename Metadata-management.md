@@ -226,6 +226,23 @@ optional arguments:
 The final result of the process in the graphDB appears like this:
 ![neo4j picture](https://raw.githubusercontent.com/wiki/EUDAT-B2SAFE/B2SAFE-core/neo4j_b2safe_pictures-example.png)
 
+* additionally there is a script to validate the mets manifest file
+validate_mets_manifest.py: it takes the path to the manifest file, that needs to be validated, analyse this of inconsistencies inside the mets dokument, so if there is no file element defined in fileSec that is referenced in structural map, and if all files referenced are existence in iRODS collection. The XML parser checks if the xml itself is well-formed and if not the exception is cached and logged in the log file. At the end it writes the validaiton results in the log file and validaiton status in iRODS metadata and as attribute RECORDSTATUS of the metsHdr element inside the manifest.
+```
+$ validate_mets_manifest.py -h
+usage: validate_mets_manifest.py [-h] [-confpath CONFPATH] [-dbg] [-d]
+                                 [-path PATH] [-u USER]
+
+B2SAFE manifest validation
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -confpath CONFPATH    path to the configuration file
+  -dbg, --debug         enable debug
+  -d, --dryrun          run without performing any real change
+  -path PATH            irods path to the manifest to validate
+  -u USER, --user USER  irods user
+```
 ### Roadmap
 The next steps will address the following topic:  
 - Decrease the Manifest To Graph Time (MTGT) of, at least, one order of magnitude: it means to optimize the manifest parsing, metadata retrieving, and graphDB writing operations.
