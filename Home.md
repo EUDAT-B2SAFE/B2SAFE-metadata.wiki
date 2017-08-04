@@ -14,5 +14,5 @@ The current component works as an extension of the b2safe core package (https://
 So it cannot be deployed independently.  
 
 ### Configuration
-The specific rule set for the metadata needs to be added to the iRODS configuration in /etc/irods/server_config.json
-The specific python scripts needs to be linked in the iRODS path: /var/lib/irods/msiExecCmd_bin
+The specific rule set for the metadata needs to be added to the iRODS configuration in /etc/irods/server_config.json.  
+The specific python scripts needs to be linked in the iRODS path: /var/lib/irods/msiExecCmd_bin.  
