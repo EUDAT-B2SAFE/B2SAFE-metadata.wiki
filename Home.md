@@ -25,6 +25,9 @@ Moreover the path to b2safe_neo4j.conf must be added in file the rulebase/metada
 `getMetadataConfParameters(*mdConfPath) {`
     `*mdConfPath="/opt/eudat/b2safe-metadata/conf/b2safe_neo4j.conf";`
 `}`
+Finally two additional software are required:
+* a graphDB, implemented through neo4j (v2).
+* a [messaging system][4]
 
 ### Quick start
 Once configured the component can be used to publish the metadata to the local metadata store.  
