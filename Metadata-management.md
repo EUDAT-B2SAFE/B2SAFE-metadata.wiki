@@ -224,7 +224,7 @@ optional arguments:
   -d, --dryrun   run without performing any real change
 ```  
 The final result of the process in the graphDB appears like this:
-![neo4j picture](https://raw.githubusercontent.com/wiki/EUDAT-B2SAFE/B2SAFE-core/neo4j_b2safe_pictures-example.png)
+[neo4j picture](https://raw.githubusercontent.com/wiki/EUDAT-B2SAFE/B2SAFE-metadata/neo4j_b2safe_pictures-example.png)
 
 * additionally there is a script to validate the mets manifest file
 validate_mets_manifest.py: it takes the path to the manifest file, that needs to be validated, analyse this of inconsistencies inside the mets dokument, so if there is no file element defined in fileSec that is referenced in structural map, and if all files referenced are existence in iRODS collection. The XML parser checks if the xml itself is well-formed and if not the exception is cached and logged in the log file. At the end it writes the validaiton results in the log file and validaiton status in iRODS metadata and as attribute RECORDSTATUS of the metsHdr element inside the manifest.
