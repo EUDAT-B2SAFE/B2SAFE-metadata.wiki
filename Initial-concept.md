@@ -1,4 +1,3 @@
-### Initial concept
 Look at the [design document](https://raw.githubusercontent.com/wiki/EUDAT-B2SAFE/B2SAFE-core/B2SAFEmetadatamanagement-design.pdf).
 ### Initial implementation
 It is possible to find the related scripts [here][1].
