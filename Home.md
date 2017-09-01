@@ -1,9 +1,7 @@
 # B2SAFE metadata component
-After the initial design and protoytpe:
-### [Metadata Management](https://github.com/EUDAT-B2SAFE/B2SAFE-metadata/wiki/Metadata-management)
-we have keep improving the component.  
+After the [initial design and protoytpe](https://github.com/EUDAT-B2SAFE/B2SAFE-metadata/wiki/Initial-concept), we have keep improving the component.  
   
-The current version offers the following features:
+The current version is a proof of concept (PoC), which offers the following features:
 * automatic generation of the manifest, using as starting point a description of the data-metadata relations expressed in json-ld format.
 * validation of the manifest
 * upload of the metadata to the graphDB
@@ -15,4 +13,32 @@ So it cannot be deployed independently.
 
 ### Configuration
 The specific rule set for the metadata needs to be added to the iRODS configuration in /etc/irods/server_config.json.  
-The specific python scripts needs to be linked in the iRODS path: /var/lib/irods/msiExecCmd_bin.  
+The specific python scripts need to be linked under the iRODS path: /var/lib/irods/msiExecCmd_bin.  
+Assuming the component is deployed in the following path: /opt/eudat/b2safe-metadata, then a set of configuration files is placed under /opt/eudat/b2safe-metadata/conf. In particular:
+* mets_factory.conf
+* b2safe_neo4j.conf
+* EudatControlledVocabulary.jsonld
+* metadata.json  
+
+they must be modified according to the [documentation][2].  
+Moreover the path to b2safe_neo4j.conf must be added in file the rulebase/metadata.re:  
+`getMetadataConfParameters(*mdConfPath) {`
+    `*mdConfPath="/opt/eudat/b2safe-metadata/conf/b2safe_neo4j.conf";`
+`}`
+
+### Quick start
+Once configured the component can be used to publish the metadata to the local metadata store.  
+There are a couple of [test scripts][3], which can be used to verify that the configuration is fine.  
+A typical workflow could be the following one:
+* the user uploads a collection with the manifest,
+* the B2SAFE administrator defines a cron job to execute periodically the rule to extract the system metadata (_EUDATPushMetadata(*path, *queue)_ in the b2safe core component) and push them to a [messaging system][4]
+* the B2SAFE administrator defines a cron job to execute periodically the rule (_EUDATStoreMetadata(*collPath, *user)_) to parse the manifest and create/update the graph in the graphDB (local metadata store)  
+The manifest can be written by the user or generated automatically, starting from the metadata.json, using the script cmd/mets_factory.py (see [executable][5])
+
+### Future developments
+
+[1]: https://github.com/EUDAT-B2SAFE/B2SAFE-metadata/wiki/Initial-concept "initial concept"
+[2]: https://github.com/EUDAT-B2SAFE/B2SAFE-metadata/wiki/Configuration-files "configuration files"
+[3]: https://github.com/EUDAT-B2SAFE/B2SAFE-metadata/wiki/Test-scripts "test scripts"
+[4]: https://github.com/EUDAT-B2SAFE/B2SAFE-metadata/wiki/Messaging-system
+[5]: https://github.com/EUDAT-B2SAFE/B2SAFE-metadata/wiki/Executable-scripts
