@@ -243,8 +243,5 @@ optional arguments:
   -path PATH            irods path to the manifest to validate
   -u USER, --user USER  irods user
 ```
-### Roadmap
-The next steps will address the following topic:  
-- Decrease the Manifest To Graph Time (MTGT) of, at least, one order of magnitude: it means to optimize the manifest parsing, metadata retrieving, and graphDB writing operations.
 
 [1]: https://github.com/EUDAT-B2SAFE/B2SAFE-metadata/tree/master/cmd "metadata scripts"
