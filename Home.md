@@ -37,12 +37,12 @@ A typical workflow could be the following one:
 * the B2SAFE administrator defines a cron job to execute periodically the rule to extract the system metadata (_EUDATPushMetadata(*path, *queue)_ in the b2safe core component) and push them to a [messaging system][4]
 * the B2SAFE administrator defines a cron job to execute periodically the rule (_EUDATStoreMetadata(*collPath, *user)_) to parse the manifest and create/update the graph in the graphDB (local metadata store)  
 
-The manifest can be written by the user or generated automatically, starting from the metadata.json, using the script cmd/mets_factory.py (see [executable][5])
+The manifest can be written by the user or generated automatically, starting from the metadata.json, using the script cmd/mets_factory.py (see [executables][5])
 
 ### Future developments
 
 [1]: https://github.com/EUDAT-B2SAFE/B2SAFE-metadata/wiki/Initial-concept "initial concept"
 [2]: https://github.com/EUDAT-B2SAFE/B2SAFE-metadata/wiki/Configuration-files "configuration files"
 [3]: https://github.com/EUDAT-B2SAFE/B2SAFE-metadata/wiki/Test-scripts "test scripts"
-[4]: https://github.com/EUDAT-B2SAFE/B2SAFE-metadata/wiki/Messaging-system
-[5]: https://github.com/EUDAT-B2SAFE/B2SAFE-metadata/wiki/Executable-scripts
+[4]: https://github.com/EUDAT-B2SAFE/B2SAFE-metadata/wiki/Messaging-system "messaging"
+[5]: https://github.com/EUDAT-B2SAFE/B2SAFE-metadata/wiki/Executable-scripts "executables"
