@@ -3,7 +3,27 @@ With the term "metadata", we are referring to system metadata, such as checksum,
 The same approach could be, in principle, applied to community specific metadata, but we have not tested it.
 
 ### Messaging workflow
+The messages are exchanged according to the following workflow:  
 
+<img src="https://raw.githubusercontent.com/wiki/EUDAT-B2SAFE/B2SAFE-metadata/messaging_system.png" width="600">
+
+The "control" queue is permanent, while the others are deleted once they are empty. The control queue publishes one message for each change event:
+```
+/cinecaDMPZone2/home/claudio/collection_A
+```
+The message contains just the collection absolute path.
+Its MD5 hash is the name of the related queue, dedicated to all the changes of a that collection.
+iRODS rules send the messages to the control queue, create the related temporary queues and publish the object's metadata there.
+The GraphDB client does the opposite: get the names of the collections affected by the updates from the control queue and then read the metadata from the temporary ones, deleting them once they are empty. This is a typical message with metadata:
+```
+{ /cinecaDMPZone2/home/claudio/collection_A:
+  { objects:  [butterfly.txt=:=resource=:=cinecaRes1,
+               butterfly.txt=:=owner=:=claudio,
+               butterfly.txt=:=checksum=:=
+              ] 
+  } 
+}
+```
 
 ### Publishing metadata
 The B2SAFE core module includes some rules to push metadata to a messaging system. It supports two main scenarios:
@@ -40,7 +60,7 @@ The rule _EUDATMessage_ relies on the configuration of the messaging system clie
 * set the desired values in /opt/eudat/b2safe/rulebase/local.re, in the rule _getMessageParameters(*msgConfPath, *controlQueueName, *enabled)_.
 
 ### Reading metadata
-The script cmd/b2safe_neo4j_client.py has an ARGO client, embedded in the code, which relies on the input parameters defined in the file conf/b2safe_neo4j.conf. The script reads a queue, called "control", which publishes one message for each collection modified inside the B2SAFE storage. Each message include a pointer to another queue, dedicated to all the changes of a that collection. The control queue is persistent, while the collection specific ones are deleted once all the messages have been retrieved.
+The script cmd/b2safe_neo4j_client.py has an ARGO client, embedded in the code, which relies on the input parameters defined in the file conf/b2safe_neo4j.conf. The script reads the control queue, which publishes one message for each collection modified inside the B2SAFE storage. And using the information from the control queue, it is able to get the metadata for each object affected by updates.
 
 [1]: https://api-doc.argo.grnet.gr "ARGO"
 [2]: https://cloud.google.com/pubsub/docs/overview "Google pubsub protocol"
