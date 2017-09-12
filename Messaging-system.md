@@ -37,7 +37,7 @@ acPostProcForModifyDataObjMeta() {
 The rule _EUDATMessage_ relies on the configuration of the messaging system client script. The ARGO client in this case. It is necessary to:
 * define the following link in the iRODS_HOME/EXECUTABLES_DIR: messageManager.py -> /opt/eudat/b2safe/cmd/argo.py,
 * fill in the configuration parameters in /opt/eudat/b2safe/conf/argo.conf,
-* set the desired values in /opt/eudat/b2safe/rulebase/local.re, in the rule g_etMessageParameters(*msgConfPath, *controlQueueName, *enabled)_.
+* set the desired values in /opt/eudat/b2safe/rulebase/local.re, in the rule _getMessageParameters(*msgConfPath, *controlQueueName, *enabled)_.
 
 ### Reading metadata
 The script cmd/b2safe_neo4j_client.py has an ARGO client, embedded in the code, which relies on the input parameters defined in the file conf/b2safe_neo4j.conf. The script reads a queue, called "control", which publishes one message for each collection modified inside the B2SAFE storage. Each message include a pointer to another queue, dedicated to all the changes of a that collection. The control queue is persistent, while the collection specific ones are deleted once all the messages have been retrieved.
