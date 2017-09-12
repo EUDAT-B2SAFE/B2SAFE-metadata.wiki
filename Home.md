@@ -40,6 +40,8 @@ The manifest can be written by the user or generated automatically, starting fro
 
 ### Future developments
 
+### Known issues
+* the script cmd/mets_factory.py is able to produce a manifest document, taking as input the description of the metadata relations in json linked data format and the iRODS path of the collection. It is able to link together the root manifest with others, in case they are available in the sub-collections. However, it is not smart enough to exclude from the root manifest the objects, already tracked in the sub-collection manifests, therefore it is possible that the manifests within the same hierarchy have overlaps.
 [1]: https://github.com/EUDAT-B2SAFE/B2SAFE-metadata/wiki/Initial-concept "initial concept"
 [2]: https://github.com/EUDAT-B2SAFE/B2SAFE-metadata/wiki/Configuration-files "configuration files"
 [3]: https://github.com/EUDAT-B2SAFE/B2SAFE-metadata/wiki/Test-scripts "test scripts"
