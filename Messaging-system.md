@@ -2,6 +2,9 @@ In this context a messaging system is a software component which allows to publi
 With the term "metadata", we are referring to system metadata, such as checksum, path, owners, etc.  
 The same approach could be, in principle, applied to community specific metadata, but we have not tested it.
 
+### Messaging workflow
+
+
 ### Publishing metadata
 The B2SAFE core module includes some rules to push metadata to a messaging system. It supports two main scenarios:
 1. The data sets are periodically updated and the updates are distributed among few big collections and affect most part of the objects included in each collection
