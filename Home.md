@@ -8,8 +8,7 @@ The current version is a proof of concept (PoC), which offers the following feat
 * versioning of the manifest
 * comparison of the multiple versions of a manifest and update of the graph according to the differences between them
 
-The current component works as an extension of the b2safe core package (https://github.com/EUDAT-B2SAFE/B2SAFE-core).
-So it cannot be deployed independently.  
+The current component works as an extension of the b2safe core package (https://github.com/EUDAT-B2SAFE/B2SAFE-core), according to its [architecture][6]. So it cannot be deployed independently.  
 
 ### Configuration
 The specific rule set for the metadata needs to be added to the iRODS configuration in /etc/irods/server_config.json.  
@@ -46,3 +45,4 @@ The manifest can be written by the user or generated automatically, starting fro
 [3]: https://github.com/EUDAT-B2SAFE/B2SAFE-metadata/wiki/Test-scripts "test scripts"
 [4]: https://github.com/EUDAT-B2SAFE/B2SAFE-metadata/wiki/Messaging-system "messaging"
 [5]: https://github.com/EUDAT-B2SAFE/B2SAFE-metadata/wiki/Executable-scripts "executables"
+[6]: https://github.com/EUDAT-B2SAFE/B2SAFE-metadata/wiki/Architecture "architecture"
