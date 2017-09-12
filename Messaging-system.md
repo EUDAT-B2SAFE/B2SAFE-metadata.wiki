@@ -11,9 +11,9 @@ The "control" queue is permanent, while the others are deleted once they are emp
 ```
 /cinecaDMPZone2/home/claudio/collection_A
 ```
-The message contains just the collection absolute path.
-Its MD5 hash is the name of the related queue, dedicated to all the changes of a that collection.
-iRODS rules send the messages to the control queue, create the related temporary queues and publish the object's metadata there.
+The message contains just the collection's absolute path.
+Its MD5 hash is the name of the related queue, dedicated to all the changes of that collection.
+iRODS rules send the messages to the control queue, create the related temporary queues and publish the object's metadata on the temporary queues.
 The GraphDB client does the opposite: get the names of the collections affected by the updates from the control queue and then read the metadata from the temporary ones, deleting them once they are empty. This is a typical message with metadata:
 ```
 { /cinecaDMPZone2/home/claudio/collection_A:
