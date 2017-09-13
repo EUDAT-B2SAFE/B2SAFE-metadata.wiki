@@ -6,6 +6,6 @@ Assuming the metadata component of B2SAFE is deployed under the following path: 
 
 It consists of 4 parts: 
 
-    * `Logging` - with 2 values needed to specify log level, default is **log_level=DEBUG**, and the file where to safe the logging information, dafault in a folder log under the installatioin path with the file name b2safe_neo4j.log **log_file=log/b2safe_neo4j.log**.
+  * `Logging` - with 2 values needed to specify log level, default is **log_level=DEBUG**, and the file where to safe the logging information, dafault in a folder log under the installatioin path with the file name b2safe_neo4j.log **log_file=log/b2safe_neo4j.log**.
 
 # METS related configuration
