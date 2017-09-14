@@ -168,9 +168,8 @@ The use of json-ld to describe the metadata relations requires the definition of
 
 The aforementioned example shows the adopted approach to ingest metadata into the B2SAFE service. The json-ld format and controlled vocabulary are flexible enough to support unix-like syntax to define the data and metadata entity patterns. For example:   
 ```
-all the files ending with the character sequence ".hdf5" are data 
-and all the file ending with ".meta" are metadata 
-and are associated to the hdf5 file with the same name.
+all the files ending with the character sequence ".hdf5" are data and all the file ending with ".meta" 
+are metadata and are associated to the hdf5 file with the same name.
 
 {
   "@type": "Entity",
