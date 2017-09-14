@@ -14,3 +14,6 @@ Assuming the metadata component of B2SAFE is deployed under the following path: 
   * But the important part is `METS` containing the information where to find the metadata relations description of the given colleciton, e.g. under **md_jsonld_file=conf/metadata.json**, out of what the METS manifest will be generated. For the case thare are collection parts that do not fit to this description there are two values **type_default** and **format_default** that defines what type of Node they will become, per default it is **Data**, as every file in iRODS is a kind of data, and in what format the data is stored in this file, that is **unknown** for the files not described explicitly. The Boolean flag **abs_path** indicates if the values in the metadata description file are written as absolute paths or relative to the location of the description file.
 
 # METS related configuration
+* **EudatControlledVocabulary.jsonld** – is a controlled vocabulary defined for the EUDAT project.
+* **EudatControlledVocabulary.txt** – is a list of allowed types in the METS div element of the METS structMap part.
+* **metadata.json** - is the actual description of the collection, what file is a data what is or contains metadata and relations between the data and metadata, so what metadata describes what data.
