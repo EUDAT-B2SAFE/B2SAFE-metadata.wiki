@@ -16,4 +16,4 @@ Assuming the metadata component of B2SAFE is deployed under the following path: 
 # METS related configuration
 * **EudatControlledVocabulary.jsonld** – is a controlled vocabulary defined for the EUDAT project.
 * **EudatControlledVocabulary.txt** – is a list of allowed types in the METS div element of the METS structMap part.
-* **metadata.json** - is the actual description of the collection, what file is a data what is or contains metadata and relations between the data and metadata, so what metadata describes what data.
+* **metadata.json** - is the actual description of the collection, what file is a data, what is or contains metadata and relations between the data and metadata, so what metadata describes what data.
