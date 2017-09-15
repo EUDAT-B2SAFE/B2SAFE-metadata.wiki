@@ -39,6 +39,11 @@ A typical workflow could be the following one:
 The manifest can be written by the user or generated automatically, starting from the metadata.json, using the script cmd/mets_factory.py (see [executables][5])
 
 ### Future developments
+* The prototype shows that the neo4j is suitable for metadata saving. One can take the idea of the graph as a tool for the representation of all metadata. So system and community metadata, no matter in what schema it was saved, would be represented as nodes and relations between them.
+
+* To deal with many kinds of metadata representations and to be able to collect not only the system but also the descriptive/community specific metadata, we will need to think about an automated metadata extraction through different metadata parsers combined in a server component, that can analyze a collection and build a chain of such parsers to extract, connect and save as much metadata of one collection as possible.
+
+* To connect the metadata storages, that are aside B2SAFE, and make search in all storages possible we need a central component that can act as some kind of “registry server”.
 
 ### Known issues
 * the script cmd/mets_factory.py is able to produce a manifest document, taking as input the description of the metadata relations in json linked data format and the iRODS path of the collection. It is able to link together the root manifest with others, in case they are available in the sub-collections. However, it is not smart enough to exclude from the root manifest the objects, already tracked in the sub-collection manifests, therefore it is possible that the manifests within the same hierarchy have overlaps.
